@@ -12,6 +12,7 @@ from typing import Optional
 from .estimate import CostResult
 
 from .pricing import (
+    LONG_CONTEXT_CHAT_PRICES,
     get_chat_price,
     get_embedding_price,
     get_audio_price,
@@ -61,6 +62,14 @@ def render_chat_cost_summary(
         else:
             st.write(f"- 入力: ${price_per_1k_from_per_1m(p.in_usd):.5f}")
             st.write(f"- 出力: ${price_per_1k_from_per_1m(p.out_usd):.5f}")
+            tier = LONG_CONTEXT_CHAT_PRICES.get(model)
+            if tier is not None:
+                st.caption(
+                    f"1回の入力が{tier.above_input_tokens:,}トークンを超える場合は全量に長文単価を適用"
+                    f"（入力 ${price_per_1k_from_per_1m(tier.price.in_usd):.5f}、"
+                    f"出力 ${price_per_1k_from_per_1m(tier.price.out_usd):.5f} / 1K tok）。"
+                    "概算はキャッシュによる料金差額を含みません。"
+                )
             st.caption(f"model: {model}")
 
 

@@ -26,6 +26,13 @@ TEXT_MODEL_CATALOG = [
 
 DEFAULT_TEXT_MODEL_KEY = "openai:gpt-5-mini"
 
+# Proposal Studio 500・510・520・530・540だけが選択に使う一覧。
+PROPOSAL_ANALYSIS_TEXT_MODEL_CATALOG = [
+    *TEXT_MODEL_CATALOG,
+    ("OpenAI / gpt-6.1-sol", "openai:gpt-6.1-sol"),
+    ("OpenAI / gpt-6.2-sol", "openai:gpt-6.2-sol"),
+]
+
 # ============================================================
 # Image 系モデル
 # ============================================================

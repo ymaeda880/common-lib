@@ -22,6 +22,10 @@ TEXT_MODEL_LIMITS = {
     ("openai", "gpt-5"): TextModelLimits(400_000, None, 128_000),
     ("openai", "gpt-5-mini"): TextModelLimits(400_000, None, 128_000),
     ("openai", "gpt-5-nano"): TextModelLimits(400_000, None, 128_000),
+    # https://developers.openai.com/api/docs/models/gpt-6.1-sol
+    ("openai", "gpt-6.1-sol"): TextModelLimits(1_050_000, None, 128_000),
+    # https://developers.openai.com/api/docs/models/gpt-6.2-sol
+    ("openai", "gpt-6.2-sol"): TextModelLimits(1_050_000, 922_000, 128_000),
     ("azure", "gpt-5-mini"): TextModelLimits(400_000, 272_000, 128_000),
     # Geminiの公表値は入力上限・出力上限。合計上限として扱わない。
     ("gemini", "gemini-3.5-flash"): TextModelLimits(None, 1_048_576, 65_536),

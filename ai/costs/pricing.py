@@ -31,6 +31,9 @@ CHAT_PRICES_USD_PER_1M: Dict[str, ChatPricePer1M] = {
     "gpt-5": ChatPricePer1M(in_usd=1.25, out_usd=10.00),
     "gpt-5-mini": ChatPricePer1M(in_usd=0.25, out_usd=2.00),
     "gpt-5-nano": ChatPricePer1M(in_usd=0.05, out_usd=0.40),
+    # OpenAI Standard、キャッシュ差額を除くテキスト入出力の概算用。
+    "gpt-6.1-sol": ChatPricePer1M(in_usd=2.00, out_usd=10.00),
+    "gpt-6.2-sol": ChatPricePer1M(in_usd=2.00, out_usd=10.00),
 
     # GPT-5.4
     "gpt-5.4-mini": ChatPricePer1M(
@@ -76,6 +79,21 @@ CHAT_PRICES_USD_PER_1M: Dict[str, ChatPricePer1M] = {
 
 }
 
+@dataclass(frozen=True)
+class LongContextPrice:
+    above_input_tokens: int
+    price: ChatPricePer1M
+
+
+# 1リクエストの全入力が境界を超えたとき、入出力の全量に適用。
+# https://developers.openai.com/api/docs/models/gpt-6.1-sol
+# https://developers.openai.com/api/docs/models/gpt-6.2-sol
+_SOL_LONG_CONTEXT = LongContextPrice(272_000, ChatPricePer1M(in_usd=4.00, out_usd=15.00))
+LONG_CONTEXT_CHAT_PRICES = {
+    "gpt-6.1-sol": _SOL_LONG_CONTEXT,
+    "gpt-6.2-sol": _SOL_LONG_CONTEXT,
+}
+
 EMBEDDING_PRICES_USD_PER_1M: Dict[str, float] = {
     "text-embedding-3-small": 0.02,
     "text-embedding-3-large": 0.13,
@@ -98,7 +116,10 @@ AUDIO_PRICES_USD_PER_MIN: Dict[str, AudioPricePerMin] = {
 # 取得ユーティリティ
 # ============================================================
 
-def get_chat_price(model: str) -> Optional[ChatPricePer1M]:
+def get_chat_price(model: str, *, input_tokens: Optional[int] = None) -> Optional[ChatPricePer1M]:
+    tier = LONG_CONTEXT_CHAT_PRICES.get(model)
+    if tier is not None and input_tokens is not None and input_tokens > tier.above_input_tokens:
+        return tier.price
     return CHAT_PRICES_USD_PER_1M.get(model)
 
 

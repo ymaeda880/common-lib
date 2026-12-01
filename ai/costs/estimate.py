@@ -84,7 +84,7 @@ def estimate_chat_cost(
     - 為替は fx 正本
     - 単価未設定モデルは None
     """
-    price = get_chat_price(model)
+    price = get_chat_price(model, input_tokens=input_tokens)
     if price is None:
         return None
 
