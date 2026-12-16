@@ -19,6 +19,8 @@ class TextModelLimits:
 # https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash
 # https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash
 TEXT_MODEL_LIMITS = {
+    ("openai", "gpt-6.1-terra"): TextModelLimits(1_050_000, None, 128_000),
+    ("openai", "gpt-5.4-mini"): TextModelLimits(400_000, None, 128_000),
     ("openai", "gpt-5"): TextModelLimits(400_000, None, 128_000),
     ("openai", "gpt-5-mini"): TextModelLimits(400_000, None, 128_000),
     ("openai", "gpt-5-nano"): TextModelLimits(400_000, None, 128_000),

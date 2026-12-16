@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-# common_lib/ai/models.py
+# projects/common_lib/ai/models.py
 # ============================================================
-# AIモデル定義（正本）
+# AIモデル定義（正本）。テキスト生成の初期選択は GPT-6.1 Terra。
 # - UIはここを参照するだけ
 # - provider:model 形式を正本とする
 # ============================================================
@@ -16,15 +16,14 @@
 # ]
 
 TEXT_MODEL_CATALOG = [
-    ("OpenAI / gpt-5", "openai:gpt-5"),
-    ("OpenAI / gpt-5-mini", "openai:gpt-5-mini"),
-    ("OpenAI / gpt-5-nano", "openai:gpt-5-nano"),
+    ("OpenAI / gpt-5.4-mini", "openai:gpt-5.4-mini"),
+    ("OpenAI / gpt-6.1-terra", "openai:gpt-6.1-terra"),
     ("Azure OpenAI / gpt-5-mini", "azure:gpt-5-mini"),
     ("Gemini / gemini-3.5-flash", "gemini:gemini-3.5-flash"),
     ("Gemini / gemini-3.6-flash", "gemini:gemini-3.6-flash"),
 ]
 
-DEFAULT_TEXT_MODEL_KEY = "openai:gpt-5-mini"
+DEFAULT_TEXT_MODEL_KEY = "openai:gpt-6.1-terra"
 
 # Proposal Studio 500・510・520・530・540だけが選択に使う一覧。
 PROPOSAL_ANALYSIS_TEXT_MODEL_CATALOG = [

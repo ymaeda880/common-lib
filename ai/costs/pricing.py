@@ -28,6 +28,7 @@ class AudioPricePerMin:
 # ============================================================
 
 CHAT_PRICES_USD_PER_1M: Dict[str, ChatPricePer1M] = {
+    "gpt-6.1-terra": ChatPricePer1M(in_usd=1.00, out_usd=5.00),
     "gpt-5": ChatPricePer1M(in_usd=1.25, out_usd=10.00),
     "gpt-5-mini": ChatPricePer1M(in_usd=0.25, out_usd=2.00),
     "gpt-5-nano": ChatPricePer1M(in_usd=0.05, out_usd=0.40),
@@ -90,6 +91,7 @@ class LongContextPrice:
 # https://developers.openai.com/api/docs/models/gpt-6.2-sol
 _SOL_LONG_CONTEXT = LongContextPrice(272_000, ChatPricePer1M(in_usd=4.00, out_usd=15.00))
 LONG_CONTEXT_CHAT_PRICES = {
+    "gpt-6.1-terra": LongContextPrice(272_000, ChatPricePer1M(in_usd=2.00, out_usd=7.50)),
     "gpt-6.1-sol": _SOL_LONG_CONTEXT,
     "gpt-6.2-sol": _SOL_LONG_CONTEXT,
 }
