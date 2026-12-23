@@ -130,6 +130,25 @@ def get_planning_users() -> Set[str]:
         if str(u).strip()
     }
 
+# 調査部門管理ユーザー。名簿の変更を次の操作から反映する。
+def get_survey_admin_users() -> Set[str]:
+    try:
+        path = _resolve_settings_path()
+        if not path or toml is None:
+            return set()
+        users = toml.load(path)["survey_admin_users"]["users"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return set()
+    if not isinstance(users, list) or not all(isinstance(u, str) for u in users):
+        return set()
+    return {u.strip() for u in users if u.strip()}
+
+
+def is_survey_admin(user: Optional[str]) -> bool:
+    """ログイン名の完全一致だけで判定する。管理者・開発者の自動許可は行わない。"""
+    return bool(user and user.strip() in get_survey_admin_users())
+
+
 # ============================================================
 # 開発者ユーザー
 # ============================================================

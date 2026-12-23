@@ -1,0 +1,16 @@
+[
+  {
+    "wrong": "ブレック研究所",
+    "correct": "プレック研究所",
+    "category": "会社名",
+    "note": "契約書で確認",
+    "enabled": true
+  },
+  {
+    "wrong": "プレッタ研究所",
+    "correct": "プレック研究所",
+    "category": "会社名",
+    "note": "変更契約書で確認",
+    "enabled": true
+  }
+]
